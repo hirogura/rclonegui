@@ -168,8 +168,12 @@ After=network.target
 
 [Service]
 Type=simple
+User=root
 WorkingDirectory=$INSTALL_DIR
 ExecStart=$(which node) server.js
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
 Restart=always
 RestartSec=3
 Environment=PORT=$APP_PORT
