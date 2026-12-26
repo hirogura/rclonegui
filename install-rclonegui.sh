@@ -136,7 +136,7 @@ echo ""
 
 echo "[6/6] npm 依存関係インストール..."
 cd "$INSTALL_DIR"
-npm install --production 2>&1 | tail -3
+npm ci --omit=dev 2>&1 | tail -3
 echo ""
 
 # 旧サービス easyrclone の移行
